@@ -28,7 +28,17 @@ export default {
     }
 
     if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
-      return env.ASSETS.fetch(request);
+      const resp = await env.ASSETS.fetch(request);
+      if (url.pathname === "/" || url.pathname === "/index.html") {
+        const headers = new Headers(resp.headers);
+        headers.set("Link", '<https://agentgate.leon0609.workers.dev/>; rel="canonical"');
+        return new Response(resp.body, {
+          status: resp.status,
+          statusText: resp.statusText,
+          headers,
+        });
+      }
+      return resp;
     }
     return new Response("Not Found", { status: 404 });
   },

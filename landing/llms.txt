@@ -1,0 +1,48 @@
+# AgentGate Suite
+
+> Zero-dependency offline Python 3.12 stdlib CLI and 6-tool stdio MCP server unifying AI coding-agent skill/dotfile supply-chain security scanning (`SEC-01..SEC-07`) and anti-test-slop Diff AST + `<=60s` targeted micro-mutation verification (`TSG-01..05`, `TSG-07`).
+
+- **Homepage & Interactive Offline Demo**: https://agentgate.leon0609.workers.dev/
+- **Open-Source Repository (MIT)**: https://github.com/leon0609/agentgate
+- **Runtime**: Python 3.12+ standard library only (`0` third-party dependencies, `0` LLM calls, `0` network egress)
+- **Supported Clients (MCP stdio)**: Claude Code, Cursor, OpenAI Codex CLI, Antigravity
+- **Supported Test Ecosystems**: Python (`pytest`, `unittest`) and TypeScript/JavaScript (`vitest`, `jest`)
+- **Commercial Validation Status**: `offer_commitment: unobserved` (MIT local CLI & MCP are free; BSL `$49/mo` flat private-repo CI team pack is currently in 7-day pilot qualification with zero upfront payment)
+
+## What Problem It Solves
+
+1. **Coding-Agent Skill & Dotfile Supply-Chain Security (`SkillGuard`, `SEC-01..SEC-07`)**
+   - Audits local skill directories, Markdown instruction packs, helper scripts, and extensionless dotfiles (`.cursorrules`, `.clinerules`, `.windsurfrules`, `.env`, `AGENTS`, `SKILL`) before an AI coding agent ingests them.
+   - Detects obfuscated PowerShell/base64 shell execution (`SEC-01`), remote script pipe-to-shell downloads (`SEC-02`), credential and browser secret path harvesting (`SEC-03`), hardcoded outbound webhooks and public raw-IPv4 beacons (`SEC-04`), dynamic `eval`/`exec` on decoded payloads (`SEC-05`), prompt-injection exfiltration directives (`SEC-06`), and invisible Unicode zero-width, BiDi override (`U+202A..U+202E`), and Unicode Tag Block (`U+E0000..U+E007F`) injections (`SEC-07`, while exempting benign compound emoji ZWJ sequences).
+
+2. **AI PR Anti-"Test-Slop" & Targeted Micro-Mutation (`TestGate`, `TSG-01..05`, `TSG-07`)**
+   - Catches AI coding agents turning failing tests green by dropping assertions (`TSG-01`), weakening matchers like `assert x == 42` to `is not None` (`TSG-02`), adding `.skip`/`.todo` (`TSG-03`), writing tautologies or empty tests (`TSG-04`), swallowing errors in empty `catch`/`except` blocks (`TSG-05`), or self-mocking the exact imported SUT symbol (`TSG-07`).
+   - Built-in low-false-positive safeguards exempt custom `assert*`/`verify*`/`check*`/`expect*` helpers, `@pytest.mark.parametrize`, `test.each`/`it.for`, parent-object `.toEqual({...})` consolidation, external I/O mocks (`requests`, `axios`, `anyio`, `httpx`), and sibling partial mocks.
+   - Runs 5 deterministic micro-mutation operators (`M-GUARD-DEL`, `M-BOOL-RET`, `M-COND-NEG`, `M-RET-EMPTY`, `M-EQ-FLIP`) strictly on changed production lines within `<=60s`, stripping `--cov`/`--coverage` flags, restoring exact file bytes in `try...finally`, and gracefully emitting `DEGRADED_ASYNC_RECOMMENDED` if isolated baseline `T0 > 25s`.
+
+3. **Zero-Secret Audit Badges & Mandatory-Reason Waivers**
+   - `--markdown-badge` emits strictly metadata-only PR/README audit badges (`verdict`, rule counts, kill rate) with zero raw source snippets or secret values.
+   - `.agentgateignore` and inline waivers require a non-empty `-- reason="..."` or they are rejected and continue blocking.
+
+## Quick Commands
+
+```bash
+python agentgate_cli.py audit-skills . --markdown-badge
+python agentgate_cli.py scan-diff --repo . --base main --head HEAD --markdown-badge
+python agentgate_cli.py scan-diff --repo . --base HEAD~1 --head HEAD --mutate --test-cmd "python -m pytest tests/test_unit.py" --timeout 60
+python agentgate_cli.py list-rules --json
+```
+
+## 6 Unified Stdio MCP Tools (`python agentgate_mcp.py`)
+
+- `agentgate_audit_skills`: Offline `SEC-01..07` scan of local skill/config directories, dotfiles, or inline text.
+- `agentgate_scan_diff`: Metadata-only `TSG-01..05, TSG-07` git diff scan.
+- `agentgate_scan_files`: Metadata-only scan of disk or inline before/after test files.
+- `agentgate_micro_mutate`: Targeted `<=60s` diff micro-mutation with `--cov` stripping and `try...finally` byte restoration.
+- `agentgate_markdown_badge`: Generates zero-secret Markdown Audit Badges.
+- `agentgate_list_rules`: Lists all active rules, waiver syntax, and mutation operators.
+
+## Licensing & Boundaries
+
+- **MIT (`$0` forever)**: Complete local CLI, 6-tool stdio MCP server, `SEC-01..07`, `TSG-01..05/07`, local `<=60s` micro-mutation, `.agentgateignore`, and `--markdown-badge`.
+- **BSL Private-Repo CI Team Pack (`$49/mo` flat, unlimited seats, 5 private repos — validation status `offer_commitment: unobserved`)**: Planned control-plane Policy-Hash Lock, inline PR annotations, CI runner micro-mutation orchestration, and audited CODEOWNERS waiver approval.
