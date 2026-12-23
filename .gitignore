@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.tmp_test_runs/
+.pytest_cache/
+.wrangler/
+.env
+.env.local
+LAUNCH_KIT_DISTRIBUTION.md
+

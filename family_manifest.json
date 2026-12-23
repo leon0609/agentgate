@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "family_id": "FAM-AGENTGATE",
+  "slug": "agentgate-suite",
+  "name": "AgentGate Suite",
+  "consolidation_mode": "UNIFIED_PRODUCT_SUITE",
+  "psychological_generator": "agency_sovereignty",
+  "members": [
+    "PROTO-C02-A4",
+    "SW-20261222-C01"
+  ],
+  "member_roles": {
+    "SW-20261222-C01": "ACQUISITION_HOOK",
+    "PROTO-C02-A4": "CORE_RETENTION_ENGINE"
+  },
+  "offer_commitment": "unobserved",
+  "epistemic_status": "VALIDATION_PROTOTYPE_UNOBSERVED",
+  "compliance_walls": {
+    "zero_cold_outreach": true,
+    "zero_unauthorized_spend": true,
+    "human_publish_gate": true
+  },
+  "runtime": {
+    "language": "python",
+    "min_version": "3.12",
+    "external_dependencies": [],
+    "offline_only": true,
+    "zero_source_egress": true
+  },
+  "entry_points": {
+    "cli": "agentgate_cli.py",
+    "mcp_stdio": "agentgate_mcp.py",
+    "landing": "landing/index.html"
+  },
+  "mcp_tools": [
+    "agentgate_audit_skills",
+    "agentgate_scan_diff",
+    "agentgate_scan_files",
+    "agentgate_micro_mutate",
+    "agentgate_markdown_badge",
+    "agentgate_list_rules"
+  ],
+  "pricing_boundary": {
+    "oss_mit_tier": "$0 local CLI + 6-tool stdio MCP server + zero-secret Markdown Audit Badge",
+    "commercial_bsl_tier": "$49/mo flat unlimited seats (5 private repos) Policy-Hash Lock + Inline PR Checks + <=60s Runner Micro-Mutation + CODEOWNERS Waivers"
+  },
+  "test_command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ]
+}
