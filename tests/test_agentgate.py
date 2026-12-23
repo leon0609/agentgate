@@ -970,12 +970,16 @@ class TestLandingAndGovernance(unittest.TestCase):
         # No leaked Python dict representations
         self.assertNotIn("'evidence_tier'", html)
 
-        # 4. Cloudflare Pages Function & pyproject.toml exist and are valid
+        # 4. Cloudflare Pages Function, Worker entrypoint, wrangler.jsonc & pyproject.toml exist and are valid
         cf_fn = SUITE_ROOT / "functions" / "api" / "pilot.js"
         self.assertTrue(cf_fn.is_file(), "Missing Cloudflare Pages Function functions/api/pilot.js")
         cf_src = cf_fn.read_text(encoding="utf-8")
         self.assertIn("export async function onRequestPost", cf_src)
         self.assertIn("PILOT_LEADS", cf_src)
+        self.assertTrue((SUITE_ROOT / "worker.js").is_file(), "Missing Cloudflare Worker worker.js")
+        wrangler_cfg = json.loads((SUITE_ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
+        self.assertEqual(wrangler_cfg["main"], "./worker.js")
+        self.assertEqual(wrangler_cfg["assets"]["directory"], "./landing")
         self.assertTrue((SUITE_ROOT / "pyproject.toml").is_file(), "Missing pyproject.toml")
         self.assertTrue((SUITE_ROOT / "LICENSE").is_file(), "Missing MIT LICENSE")
 
