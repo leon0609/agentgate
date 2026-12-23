@@ -7,7 +7,7 @@
 - **Runtime**: Python 3.12+ standard library only (`0` third-party dependencies, `0` LLM calls, `0` network egress)
 - **Supported Clients (MCP stdio)**: Claude Code, Cursor, OpenAI Codex CLI, Antigravity
 - **Supported Test Ecosystems**: Python (`pytest`, `unittest`) and TypeScript/JavaScript (`vitest`, `jest`)
-- **Commercial Validation Status**: `offer_commitment: unobserved` (MIT local CLI & MCP are free; BSL `$49/mo` flat private-repo CI team pack is currently in 7-day pilot qualification with zero upfront payment)
+- **Status**: 100% Free & Open Source under MIT (`offer_commitment: unobserved`; no paid tier offered today)
 
 ## What Problem It Solves
 
@@ -42,7 +42,7 @@ python agentgate_cli.py list-rules --json
 - `agentgate_markdown_badge`: Generates zero-secret Markdown Audit Badges.
 - `agentgate_list_rules`: Lists all active rules, waiver syntax, and mutation operators.
 
-## Licensing & Boundaries
+## License & Roadmap
 
-- **MIT (`$0` forever)**: Complete local CLI, 6-tool stdio MCP server, `SEC-01..07`, `TSG-01..05/07`, local `<=60s` micro-mutation, `.agentgateignore`, and `--markdown-badge`.
-- **BSL Private-Repo CI Team Pack (`$49/mo` flat, unlimited seats, 5 private repos — validation status `offer_commitment: unobserved`)**: Planned control-plane Policy-Hash Lock, inline PR annotations, CI runner micro-mutation orchestration, and audited CODEOWNERS waiver approval.
+- **MIT (`$0`, open source)**: Complete local CLI, 6-tool stdio MCP server, `SEC-01..07`, `TSG-01..05/07`, local `<=60s` micro-mutation, `.agentgateignore`, and `--markdown-badge`.
+- **Exploratory Team CI Roadmap (`offer_commitment: unobserved`)**: Managed GitHub App / Policy-Hash Lock features are not sold today; engineering feedback is collected via the homepage form to decide whether a hosted CI workflow is genuinely needed beyond DIY MIT + GitHub Actions.

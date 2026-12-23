@@ -8,7 +8,7 @@
 1. **SkillGuard (`SW-20261222-C01` — Free 10-Second Acquisition Hook):** Deterministic offline supply-chain scanner (`SEC-01..SEC-07`) for `.cursorrules`, `.clinerules`, `.windsurfrules`, `.env`, `AGENTS`, `SKILL`, `SKILL.md`, and scripts — catching obfuscated PowerShell/shell droppers, curl-pipe-shell installs, credential harvesting, outbound webhooks/raw-IP beacons, decoded `eval`/`exec`, prompt-injection exfiltration, and invisible Unicode BiDi / `U+E0000` Tag Block injections.
 2. **TestGate (`PROTO-C02-A4` — Daily AI PR Retention Engine):** Hardened Before/After Diff AST anti-test-slop analyzer (`TSG-01..05`, `TSG-07` symbol-level self-mock) for Python (`pytest`/`unittest`) & TypeScript/JS (`vitest`/`jest`), paired with 5-operator `<=60s` targeted diff micro-mutation (`M-GUARD-DEL`, `M-BOOL-RET`, `M-COND-NEG`, `M-RET-EMPTY`, `M-EQ-FLIP`), automatic `--cov` stripping, `T0 > 25s` graceful async notice, and `try...finally` exact byte restoration.
 
-> **Epistemic Status:** `offer_commitment: unobserved`. Local MIT CLI/MCP is ready for zero-cost offline verification; commercial `$49/mo` BSL Private-Repo CI Team Pack is strictly in 7-day validation (`zero_cold_outreach: true`, `zero_unauthorized_spend: true`, `human_publish_gate: true`).
+> **Status:** 100% Free & Open Source under MIT (`offer_commitment: unobserved`, `zero_cold_outreach: true`, `zero_unauthorized_spend: true`, `human_publish_gate: true`). No paid tier is sold today; we are gathering real engineering feedback on local CLI/MCP usage and team CI needs.
 
 ---
 
@@ -111,7 +111,7 @@ Start with `python agentgate_mcp.py` (see [SETUP.md](./SETUP.md) for copy-paste 
 
 ---
 
-## Open-Core Commercial Boundary
+## License & Roadmap
 
-- **MIT License (`$0`, forever):** Complete local CLI, 6-tool stdio MCP server, `SEC-01..07`, `TSG-01..05,07`, local `<=60s` micro-mutation, `.agentgateignore`, and zero-secret `--markdown-badge`.
-- **BSL Private-Repo CI Team Pack (`$49/mo` flat, unlimited seats, 5 private repos — validation status: `offer_commitment: unobserved`):** Control-plane Policy-Hash Lock, inline PR annotations, CI runner micro-mutation orchestration, and audited CODEOWNERS waiver approval.
+- **MIT License (`$0`, open source):** Complete local CLI, 6-tool stdio MCP server, `SEC-01..07`, `TSG-01..05,07`, local `<=60s` micro-mutation, `.agentgateignore`, and zero-secret `--markdown-badge`.
+- **Exploratory Team CI Roadmap (`offer_commitment: unobserved`):** Managed GitHub App / Policy-Hash Lock / CODEOWNERS waiver dashboards are not sold today; feedback is collected via the landing page to learn whether teams actually want managed CI beyond local MIT + GitHub Actions.

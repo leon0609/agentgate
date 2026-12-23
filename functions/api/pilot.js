@@ -1,6 +1,6 @@
 /**
- * Cloudflare Pages Function — POST/GET /api/pilot
- * Zero-dependency pilot qualification intake for AgentGate Suite ($49/mo BSL validation).
+ * Cloudflare Pages / Worker Function — POST/GET /api/pilot
+ * Zero-dependency engineering feedback & team CI early-access intake for AgentGate Suite.
  *
  * Cloudflare Pages bindings (configured in Cloudflare Dashboard -> Pages -> Settings -> Functions):
  *   - KV Namespace binding (required for persistence): PILOT_LEADS
@@ -18,7 +18,14 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_TEAM_SIZES = new Set(["1-4", "5-15", "16-50", "51+"]);
 const ALLOWED_REPOS = new Set(["1-2", "3-5", "6+"]);
 const ALLOWED_PAINS = new Set(["both", "skills", "test_slop"]);
-const ALLOWED_WTP = new Set(["yes_49_mo", "maybe_after_pilot", "no_mit_only"]);
+const ALLOWED_PREFS = new Set([
+  "diy_mit_cli",
+  "managed_github_app",
+  "custom_rules",
+  "yes_49_mo",
+  "maybe_after_pilot",
+  "no_mit_only",
+]);
 
 function jsonResp(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -103,7 +110,8 @@ export async function onRequestPost(context) {
   const teamSize = ALLOWED_TEAM_SIZES.has(body.team_size) ? body.team_size : "unknown";
   const privateRepos = ALLOWED_REPOS.has(body.private_repos) ? body.private_repos : "unknown";
   const primaryPain = ALLOWED_PAINS.has(body.primary_pain) ? body.primary_pain : "both";
-  const wtp49 = ALLOWED_WTP.has(body.willingness_to_pay_49) ? body.willingness_to_pay_49 : "unknown";
+  const rawPref = body.deployment_preference ?? body.willingness_to_pay_49;
+  const deploymentPref = ALLOWED_PREFS.has(rawPref) ? rawPref : "unknown";
   const aiTools = Array.isArray(body.ai_tools)
     ? body.ai_tools.map((t) => sanitizeStr(t, 40)).filter(Boolean).slice(0, 10)
     : [];
@@ -128,14 +136,13 @@ export async function onRequestPost(context) {
     received_at: nowIso,
     family_id: "FAM-AGENTGATE",
     product: "agentgate-suite",
-    offer_anchor: "$49/mo flat unlimited seats (5 private repos)",
     offer_commitment_status: "unobserved",
     email,
     team_size: teamSize,
     private_repos: privateRepos,
     primary_pain: primaryPain,
     ai_tools: aiTools,
-    willingness_to_pay_49: wtp49,
+    deployment_preference: deploymentPref,
     notes,
     cf_country: request.cf && request.cf.country ? String(request.cf.country) : "unknown",
   };
@@ -147,7 +154,7 @@ export async function onRequestPost(context) {
   const notifyUrl = (env && env.NOTIFY_WEBHOOK_URL ? String(env.NOTIFY_WEBHOOK_URL) : "").trim();
   if (notifyUrl && /^https:\/\//i.test(notifyUrl)) {
     const summaryText =
-      `[AgentGate Pilot] ${id} | team=${teamSize} | repos=${privateRepos} | pain=${primaryPain} | wtp=${wtp49} | country=${record.cf_country}`;
+      `[AgentGate Feedback] ${id} | team=${teamSize} | repos=${privateRepos} | pain=${primaryPain} | pref=${deploymentPref} | country=${record.cf_country}`;
     try {
       await fetch(notifyUrl, {
         method: "POST",

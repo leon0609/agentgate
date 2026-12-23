@@ -43,14 +43,8 @@
     "offers": [
       {
         "@type": "Offer",
-        "name": "MIT Local CLI & 6-Tool Stdio MCP Server (Local + Public OSS)",
+        "name": "MIT Local CLI & 6-Tool Stdio MCP Server (Free & Open Source)",
         "price": "0",
-        "priceCurrency": "USD"
-      },
-      {
-        "@type": "Offer",
-        "name": "BSL Private-Repo CI Team Pack (Policy-Hash Lock, Inline PR Checks, <=60s Runner Micro-Mutation, CODEOWNERS Waivers — Unlimited Seats, 5 Private Repos)",
-        "price": "49",
         "priceCurrency": "USD"
       }
     ]
@@ -135,10 +129,10 @@
       },
       {
         "@type": "Question",
-        "name": "What is free under MIT versus paid in the $49/mo BSL Private-Repo CI Team Pack, and what is the current validation status?",
+        "name": "Is AgentGate Suite free and open source, and what is the current status of team CI features?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The complete local CLI, 6-tool stdio MCP server, SEC-01..07 scanner, TSG-01..05/07 Diff AST analyzer, local <=60s micro-mutation probe, and zero-secret Markdown Audit Badge are MIT-licensed ($0) for local and public open-source use. The BSL Private-Repo CI Team Pack ($49/mo flat, unlimited seats, 5 private repos) is planned for control-plane Policy-Hash Lock, inline PR annotations, CI runner micro-mutation orchestration, and CODEOWNERS waiver approval. Current commercial validation status is explicitly offer_commitment: unobserved; pilot qualification is open with zero upfront charge."
+          "text": "Yes. The complete local CLI, 6-tool stdio MCP server, SEC-01..07 scanner, TSG-01..05/07 Diff AST analyzer, local <=60s micro-mutation probe, and zero-secret Markdown Audit Badge are 100% free under the MIT license. Team CI governance features (Policy-Hash Lock, managed GitHub App) are strictly exploratory (offer_commitment: unobserved) — no paid plan is offered today while we collect real engineering feedback."
         }
       }
     ]
@@ -433,12 +427,12 @@
         <span>AgentGate Suite</span>
       </div>
       <div class="nav-links">
-        <a href="#loop">Family Loop</a>
+        <a href="#loop">Workflow</a>
         <a href="#demo">Offline Demo</a>
         <a href="#rules">Rules &amp; MCP</a>
-        <a href="#pricing">MIT vs BSL</a>
-        <a href="#faq">Buyer-Fit FAQ</a>
-        <a href="#pilot" class="nav-cta">Team Pilot</a>
+        <a href="#editions">Open Source</a>
+        <a href="#faq">Technical FAQ</a>
+        <a href="#pilot" class="nav-cta">Team Feedback</a>
       </div>
     </div>
   </nav>
@@ -460,8 +454,8 @@
       </p>
       <div class="hero-actions">
         <a href="#demo" class="btn btn-primary">Try Offline Interactive Scanner</a>
-        <a href="#rules" class="btn btn-secondary">Wire 6-Tool MCP Server ($0 MIT)</a>
-        <a href="#pilot" class="btn btn-secondary">Join $49/mo Private-Repo Pilot</a>
+        <a href="#rules" class="btn btn-secondary">Wire 6-Tool MCP Server (MIT)</a>
+        <a href="https://github.com/leon0609/agentgate" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Source on GitHub</a>
       </div>
       <div class="cli-strip">
         <span class="prompt">$</span>
@@ -509,16 +503,16 @@
             </ul>
           </div>
           <div class="card">
-            <span class="step-tag tag-amber">3. ETHICAL OPEN-CORE BOUNDARY</span>
-            <h3>MIT Local ($0) vs BSL Team CI ($49/mo)</h3>
+            <span class="step-tag tag-amber">3. ZERO EGRESS &middot; MIT LICENSED</span>
+            <h3>100% Local Sovereignty</h3>
             <p>
-              Individual engineers keep the full local CLI, 6-tool stdio MCP server, and offline badge generator free
-              forever under MIT. Commercial teams pay only for tamper-proof private-repo CI enforcement.
+              No cloud uploads, no LLM API keys, no per-seat billing, and no hidden telemetry. Inspect every line
+              of the Python 3.12 stdlib codebase and run it air-gapped in local dev or your own CI runner.
             </p>
             <ul>
-              <li>Policy-Hash Lock stops AI PRs from weakening <code>.agentgateignore</code></li>
-              <li>Inline PR annotations + runner-side &le;60s micro-mutation</li>
-              <li><code>offer_commitment: unobserved</code> — honest 7-day pilot validation</li>
+              <li>Full CLI, 6-tool stdio MCP, &amp; mutation probe under MIT (<code>$0</code>)</li>
+              <li><code>.agentgateignore</code> enforces explicit non-empty <code>reason</code> audits</li>
+              <li><code>offer_commitment: unobserved</code> — gathering real engineering feedback</li>
             </ul>
           </div>
         </div>
@@ -662,23 +656,23 @@
       </div>
     </section>
 
-    <!-- Open-Core Pricing Boundary -->
-    <section id="pricing">
+    <!-- Open Source & Exploratory Roadmap -->
+    <section id="editions">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Ethical Open-Core Monetization</div>
-          <h2>MIT Local Sovereignty ($0) vs BSL Private-Repo CI Control Plane ($49/mo)</h2>
+          <div class="sec-kicker">Open-Source First &middot; Zero Paywall Today</div>
+          <h2>Full Local CLI &amp; MCP Free Under MIT — Exploratory Team CI Roadmap</h2>
           <p class="sec-sub">
-            No per-seat tax. No artificial nerfing of local scanners. Commercial pricing is strictly under validation
-            (<code>offer_commitment: unobserved</code>) — zero credit card required to join the 7-day pilot.
+            No credit card, no paywall, no artificial nerfing of local scanners. Use the complete MIT engine locally
+            or in your own CI today; share feedback below only if your team wants a managed GitHub App later.
           </p>
         </div>
 
         <div class="pricing-grid">
-          <div class="price-card">
-            <span class="step-tag tag-green">MIT OPEN SOURCE</span>
+          <div class="price-card featured">
+            <span class="step-tag tag-green">AVAILABLE NOW &middot; MIT OPEN SOURCE</span>
             <h3>Local CLI &amp; 6-Tool Stdio MCP</h3>
-            <div class="price-num">$0 <span>forever &middot; local &amp; public OSS</span></div>
+            <div class="price-num">$0 <span>MIT license &middot; 100% offline stdlib</span></div>
             <ul style="padding-left:18px;color:var(--text-dim);font-size:14px;margin-top:12px;">
               <li>Full <code>SEC-01..07</code> offline skill &amp; dotfile scanner (<code>.cursorrules</code>, <code>SKILL.md</code>)</li>
               <li>Full <code>TSG-01..05, TSG-07</code> Python &amp; TS/JS Diff AST analyzer</li>
@@ -688,16 +682,16 @@
             </ul>
           </div>
 
-          <div class="price-card featured">
-            <span class="step-tag tag-cyan">BSL COMMERCIAL PILOT (UNOBSERVED)</span>
-            <h3>Private-Repo CI Team Pack</h3>
-            <div class="price-num">$49<span>/mo flat &middot; unlimited seats &middot; 5 private repos</span></div>
+          <div class="price-card">
+            <span class="step-tag tag-cyan">EXPLORATORY ROADMAP &middot; FEEDBACK OPEN</span>
+            <h3>Managed Team CI / GitHub App</h3>
+            <div class="price-num">Exploring <span>not sold today &middot; feedback-driven</span></div>
             <ul style="padding-left:18px;color:var(--text-dim);font-size:14px;margin-top:12px;">
-              <li><strong>Policy-Hash Lock:</strong> blocks AI PRs from silently weakening <code>.agentgateignore</code> or rule thresholds</li>
-              <li><strong>Inline PR Check Annotations:</strong> automatic skill + test-slop review comments with zero code storage</li>
-              <li><strong>Runner Micro-Mutation Orchestration:</strong> isolated &le;60s / async &le;180s mutation gate on private repos</li>
-              <li><strong>CODEOWNERS Waiver Approval:</strong> audited waiver sign-off trail for SOC2 / regulated teams</li>
-              <li><strong>Validation Status:</strong> <code>offer_commitment: unobserved</code> — pilot form below gauges real team WTP before buildout</li>
+              <li><strong>Policy-Hash Lock:</strong> prevent AI PRs from silently weakening <code>.agentgateignore</code> or rule thresholds</li>
+              <li><strong>Zero-YAML PR Check Annotations:</strong> turn-key GitHub PR skill + test-slop annotations without maintaining workflows</li>
+              <li><strong>Runner Micro-Mutation Orchestration:</strong> isolated &le;60s / async &le;180s mutation gate across multi-repo orgs</li>
+              <li><strong>Audited Waiver Trail:</strong> CODEOWNERS sign-off history for compliance-heavy teams</li>
+              <li><strong>Status:</strong> <code>offer_commitment: unobserved</code> — tell us below whether DIY MIT is already enough</li>
             </ul>
           </div>
         </div>
@@ -750,23 +744,22 @@
             <p>Claude Code, Cursor, OpenAI Codex CLI, Antigravity, and any MCP client speaking JSON-RPC 2.0 over stdio (both newline-delimited JSON and <code>Content-Length</code> framing).</p>
           </details>
           <details class="faq-item">
-            <summary>10. What is the current validation status of the $49/mo BSL Private-Repo CI Team Pack?</summary>
-            <p>Explicitly <code>offer_commitment: unobserved</code>. No payment is collected today. Use the MIT CLI/MCP for free locally, and submit the pilot qualification form below only if your team wants Policy-Hash Lock and private-repo CI automation.</p>
+            <summary>10. Is AgentGate Suite free, and what is the current status of managed team CI features?</summary>
+            <p>Yes — the complete CLI, 6-tool stdio MCP server, and local micro-mutation engine are free under MIT. Managed team CI features are strictly exploratory (<code>offer_commitment: unobserved</code>); no paid tier is sold today while we gather real engineering feedback below.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Pilot Qualification Form -->
+    <!-- Engineering Feedback & Team CI Interest Form -->
     <section id="pilot">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">7-Day Validation Pilot &middot; offer_commitment: unobserved</div>
-          <h2>Qualify for the $49/mo Private-Repo CI Team Pack Pilot</h2>
+          <div class="sec-kicker">Open Engineering Feedback &middot; offer_commitment: unobserved</div>
+          <h2>Share Your Stack &amp; Team CI Needs (Free Early-Access List)</h2>
           <p class="sec-sub">
-            Zero cold outreach, zero payment collected today. Powered by a built-in zero-dependency Cloudflare Pages
-            Function (<code>POST /api/pilot</code> &rarr; KV <code>PILOT_LEADS</code>), with automatic local JSON
-            fallback when previewed offline.
+            Zero pricing pitch, zero cold outreach, zero payment collected. Tell us what false positives you hit or
+            whether a managed GitHub App would actually save your team time over DIY YAML.
           </p>
         </div>
 
@@ -813,21 +806,21 @@
                 </div>
               </div>
               <div class="field full">
-                <label for="wtp_49">If a 14-day pilot catches real skill risks or fake-green AI PRs with &lt;5% FP, would your team pay $49/mo flat (unlimited seats, 5 private repos) for Policy-Hash Lock + CI enforcement?</label>
-                <select id="wtp_49" name="wtp_49">
-                  <option value="yes_49_mo">Yes — $49/mo flat is clear ROI over DIY scripts</option>
-                  <option value="maybe_after_pilot">Maybe — need to verify FP rate &amp; T0 on our repos first</option>
-                  <option value="no_mit_only">No — MIT local CLI/MCP is enough for us</option>
+                <label for="deployment_preference">How would your team prefer to run AgentGate?</label>
+                <select id="deployment_preference" name="deployment_preference">
+                  <option value="diy_mit_cli">Local MIT CLI + our own GitHub Actions YAML is enough</option>
+                  <option value="managed_github_app">Interested in a managed GitHub App (Policy-Hash Lock + inline PR checks)</option>
+                  <option value="custom_rules">Mainly need more language support / custom rule packs first</option>
                 </select>
               </div>
               <div class="field full">
-                <label for="notes">Optional Notes (test runner, baseline runtime, or repo stack)</label>
+                <label for="notes">Optional Notes (test runner, baseline runtime, false positives, or requested rules)</label>
                 <textarea id="notes" name="notes" class="form-ta" rows="2" placeholder="e.g. Python pytest + TypeScript vitest, ~12s unit suite"></textarea>
               </div>
             </div>
             <div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-              <button type="submit" class="btn btn-primary">Submit Pilot Qualification</button>
-              <span style="font-size:12.5px;color:var(--text-muted);">No upfront payment &middot; Zero cold outreach &middot; Human-reviewed onboarding</span>
+              <button type="submit" class="btn btn-primary">Send Feedback / Join Early Access</button>
+              <span style="font-size:12.5px;color:var(--text-muted);">100% free &middot; Zero cold outreach &middot; Read directly by the maintainer</span>
             </div>
             <div class="status-box" id="formStatus">
               <strong id="formStatusMsg"></strong>
@@ -1104,14 +1097,13 @@
           submitted_at: new Date().toISOString(),
           family_id: "FAM-AGENTGATE",
           product: "agentgate-suite",
-          offer_anchor: "$49/mo flat unlimited seats (5 private repos)",
           offer_commitment_status: "unobserved",
           email: (fd.get("email") || "").toString().trim(),
           team_size: fd.get("team_size"),
           private_repos: fd.get("private_repos"),
           primary_pain: fd.get("primary_pain"),
           ai_tools: tools,
-          willingness_to_pay_49: fd.get("wtp_49"),
+          deployment_preference: fd.get("deployment_preference"),
           notes: (fd.get("notes") || "").toString().trim()
         };
         lastSubmission = payload;
@@ -1131,21 +1123,21 @@
               body: JSON.stringify(payload)
             });
             if (resp.ok) {
-              statusMsg.textContent = "Pilot qualification recorded via Cloudflare Pages (/api/pilot).";
-              statusDetail.textContent = "Saved for " + payload.email + " (" + payload.team_size + ", " + payload.private_repos + "). Zero upfront charge; human-reviewed onboarding.";
+              statusMsg.textContent = "Feedback recorded — thank you!";
+              statusDetail.textContent = "Saved for " + payload.email + " (" + payload.team_size + ", " + payload.private_repos + "). Zero spam or cold outreach.";
             } else {
               statusMsg.textContent = "Endpoint returned HTTP " + resp.status + " — saved locally instead.";
-              statusDetail.textContent = "Copy or download your JSON payload below (if deploying on Cloudflare Pages, bind KV namespace PILOT_LEADS).";
+              statusDetail.textContent = "Copy or download your JSON payload below (if deploying on Cloudflare, bind KV namespace PILOT_LEADS).";
             }
           } catch (_netErr) {
-            statusMsg.textContent = "Offline mode — pilot qualification saved locally.";
+            statusMsg.textContent = "Offline mode — feedback saved locally.";
             statusDetail.textContent = "Copy or download your JSON payload below.";
           }
         } else {
-          statusMsg.textContent = "Qualification captured locally (no external webhook configured).";
+          statusMsg.textContent = "Feedback captured locally (no external webhook configured).";
           statusDetail.textContent =
-            "Saved in localStorage for " + payload.email + " | WTP=" + payload.willingness_to_pay_49 +
-            ". Set form[data-endpoint] or window.AGENTGATE_FORM_ENDPOINT to connect Formspree or a Cloudflare Worker.";
+            "Saved in localStorage for " + payload.email + " | pref=" + payload.deployment_preference +
+            ". Set form[data-endpoint] or window.AGENTGATE_FORM_ENDPOINT to connect a backend.";
         }
         statusBox.classList.add("visible");
       });
